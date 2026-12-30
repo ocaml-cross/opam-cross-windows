@@ -1,0 +1,18 @@
+--- a/src/config/discover.ml
++++ b/src/config/discover.ml
+@@ -16,6 +16,14 @@
+                 | Error msg -> failwith msg
+                 | Ok deps -> deps)
+       in
++      let libs =
++        match C.ocaml_config_var c "os_type" with
++          | Some "Win32" ->
++              List.filter
++                (fun flag -> not (List.mem flag ["-lssp"; "-lmingw32"]))
++                conf.libs
++          | _ -> conf.libs
++      in
+       C.Flags.write_sexp "c_flags.sexp" conf.cflags;
+       C.Flags.write_lines "c_flags" conf.cflags;
+-      C.Flags.write_sexp "c_library_flags.sexp" conf.libs)
++      C.Flags.write_sexp "c_library_flags.sexp" libs)

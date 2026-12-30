@@ -25,6 +25,15 @@ depends: [
   "integers-windows"
   "posix-socket-windows" {>= "3.0.0"}
 ]
+patches: [
+  "patches/filter-mingw-libs.patch"
+]
+extra-files: [
+  ["patches/filter-mingw-libs.patch" "md5=2c0f32ab26220092c579eb7ad8abb6a2"]
+]
+build-env: [
+  [PKG_CONFIG = "%{conf-gcc-windows64:prefix}%pkg-config"]
+]
 build: [
   ["dune" "subst"] {dev}
   [
@@ -38,6 +47,9 @@ build: [
     jobs
     "@install"
   ]
+]
+depexts: [
+  ["libsrt"] {os-distribution = "mxe"}
 ]
 dev-repo: "git+https://github.com/savonet/ocaml-srt.git"
 conflicts: [ "ocaml-option-bytecode-only" ]
