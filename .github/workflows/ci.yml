@@ -50,6 +50,8 @@ jobs:
           PKG_CONFIG_PATH: /usr/src/mxe/usr/x86_64-w64-mingw32.static/lib/pkgconfig/
           TOOLPREF64: /usr/src/mxe/usr/bin/x86_64-w64-mingw32.static-
         run: |
+          # Makes wine use its 64-bit loader: Docker can block socketcall, which the 32-bit one needs.
+          chmod -x /usr/lib/wine/wine
           rm -rf /home/opam/opam-cross-windows/packages /home/opam/opam-cross-windows/repo
           mv packages /home/opam/opam-cross-windows
           mv repo /home/opam/opam-cross-windows
@@ -123,6 +125,8 @@ jobs:
           PKG_CONFIG_PATH: /usr/src/mxe/usr/x86_64-w64-mingw32.static/lib/pkgconfig/
           TOOLPREF64: /usr/src/mxe/usr/bin/x86_64-w64-mingw32.static-
         run: |
+          # Makes wine use its 64-bit loader: Docker can block socketcall, which the 32-bit one needs.
+          chmod -x /usr/lib/wine/wine
           rm -rf /home/opam/opam-cross-windows/packages /home/opam/opam-cross-windows/repo
           mv packages /home/opam/opam-cross-windows
           mv repo /home/opam/opam-cross-windows
