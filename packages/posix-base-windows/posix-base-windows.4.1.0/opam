@@ -34,7 +34,7 @@ url {
   src:
     "https://github.com/savonet/ocaml-posix/archive/refs/tags/v4.1.0.tar.gz"
   checksum: [
-    "md5=58f56cf6d8b90f4fac81823d90c384ab"
-    "sha512=a4a949e026c1da293274d7a1a24310851a41cd170a08f9b01034663d72514b3472865a7d1c81eab4797fe41042a07015945a62261ecbf87988c09328b9fe9cc8"
+    "md5=a03e93f43535c0a45a9cc55e86360fe5"
+    "sha512=cfd3e86a57344e5012517d23649c86624334b6d815f8fa005d35d6cd1283bdaf9bd0987bdd24faacf6d1219984fc7533bcb3ba62dc10d9c532400bd295d22e6a"
   ]
 }
